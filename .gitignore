@@ -3,3 +3,5 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+agensi-pack/
+*.zip

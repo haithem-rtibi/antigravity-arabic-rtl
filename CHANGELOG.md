@@ -4,6 +4,19 @@
 
 ---
 
+## [v1.4.0] - 2026-12-08
+### 🛡️ التوافق التام مع Antigravity Plugin Schema v1 ودعم جميع أدوات الـ AI Agents العالمية
+* **الامتثال الكامل لمواصفات `Antigravity` المحدثة (`App v2.39.0` / `IDE v2.10.0` / `CLI v1.5.x`):**
+  * إضافة رابط المخطط الرسمي `"$schema": "https://antigravity.google/schemas/v1/plugin.json"` في `plugin.json` للتحقق التلقائي في المحررات والمتجر.
+  * تصحيح نوع حقل `repository` إلى نص رابط مباشر (`string`) وفقاً للـ `JSON Schema` الرسمي، وإضافة حقل `"license": "MIT"`.
+  * تحسين طول `description` ليكون ضمن النطاق المثالي لبطاقات المتجر (`120–160` حرفاً).
+* **مهارات عالمية متوافقة مع جميع الـ `AI Agent Harnesses` (`SKILL.md` Standard):**
+  * ترقية ملفات `skills/arabic-rtl/SKILL.md` و `skills/tarjem/SKILL.md` و `skills/grill-me/SKILL.md` مع حقل `license: MIT` وتعليمات مكتفية ذاتياً (تشمل عزل `BiDi` لعلامات التنصيص والأقواس ومعادلات `KaTeX`) لتعمل مباشرة في `~/.agents/skills/` ومع `Claude Code` و `Codex CLI` و `Cursor` و `Gemini CLI` و `OpenCode` و `GitHub Copilot`.
+* **تحديث قواعد `rules/AGENTS.md` للواجهات والـ Artifacts الجديدة:**
+  * دعم `HTML Artifacts` والـ `Embedded Widgets` بـ `dir="rtl"` مع وراثة خط الواجهة (`Appearance typeface`)، والتكامل النظيف مع تبويبات `Remote Control`.
+
+---
+
 ## [v1.3.0] - 2026-11-21
 ### 🚀 التوافق الشامل مع أحدث إصدارات Antigravity وميزة الترجمة الفورية
 * **إضافة مهارة الترجمة الفورية السياقية (`/tarjem`):**

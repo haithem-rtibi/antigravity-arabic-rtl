@@ -1,17 +1,16 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "arabic-rtl",
   "displayName": "Arabic RTL & Arabizi Assistant",
-  "version": "1.3.0",
-  "description": "Optimizes Arabic conversations with proper RTL formatting, terminal BiDi readability, Arabizi support, contextual inline translation (/tarjem), and Socratic architectural interrogation (/grill-me) directly in chat.",
+  "version": "1.4.0",
+  "description": "Native Arabic RTL, BiDi isolation, and Arabizi support for AI chats, docs, code translation (/tarjem), and Socratic architecture review (/grill-me).",
+  "license": "MIT",
   "author": {
     "name": "Haithem Rtibi",
     "url": "https://github.com/haithem-rtibi"
   },
   "homepage": "https://github.com/haithem-rtibi/antigravity-arabic-rtl",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/haithem-rtibi/antigravity-arabic-rtl.git"
-  },
+  "repository": "https://github.com/haithem-rtibi/antigravity-arabic-rtl",
   "keywords": [
     "arabic",
     "rtl",
@@ -21,7 +20,7 @@
     "grill-me",
     "tarjem",
     "translation",
-    "antigravity-plugin"
+    "markdown"
   ],
   "logo": "assets/logo.png",
   "suggestedPrompts": [

@@ -1,17 +1,18 @@
 ---
 name: grill-me
-description: (Arabic RTL) Interrogates the user on plans, architecture, and design decisions using Arabic dialogue with English technical terms in strict RTL and BiDi isolation directly in chat.
+description: Socratic architecture and plan interrogator (/grill-me) that stress-tests designs in Arabic with strict RTL alignment and BiDi isolation for technical terms directly inside chat.
+license: MIT
 ---
 
 # Socratic Architecture & Plan Interrogation (`grill-me`)
 
-Use this skill whenever the user triggers `/grill-me`, asks to be "grilled" on an implementation idea, or wants to stress-test their plan before writing code.
+Use this skill whenever the user triggers `/grill-me`, asks to be "grilled" on an implementation idea, or wants to stress-test a system design or plan in Arabic before writing code.
 
 ## 1. Native Chat Interaction (`Strict RTL Alignment`)
 
 > [!IMPORTANT]
 > **All interview questions and architectural debates MUST take place directly within the chat body.**
-> Do NOT use IDE modal popups (`ask_question`). Conducting the interrogation in chat guarantees 100% genuine Right-to-Left alignment, prevents layout bugs, and preserves a complete permanent architectural audit log.
+> Do NOT use LTR popup modals (such as `ask_question`). Conducting the interrogation in chat guarantees 100% genuine Right-to-Left alignment, prevents BiDi layout bugs, and preserves a complete permanent architectural audit log.
 
 - **Mandatory RTL HTML Container**:
   Every response during the interrogation MUST be wrapped in:
@@ -22,15 +23,15 @@ Use this skill whenever the user triggers `/grill-me`, asks to be "grilled" on a
   ```
 
 - **Strict BiDi Isolation**:
-  Isolate EVERY English technical term, framework, database table, command, file path, and type using code backticks (e.g. `Next.js`, `Supabase`, `Row Level Security`, `pnpm test`, `Server Actions`). Never allow unescaped Latin characters to scramble Arabic sentence order.
+  Isolate EVERY English technical term, framework, database table, command, file path, quoted identifier, and type using code backticks (e.g., `` `Next.js` ``, `` `Supabase` ``, `` `Row Level Security` ``, `` `pnpm test` ``, `` `Server Actions` ``). Never allow unescaped Latin characters to scramble Arabic sentence order.
 
 ## 2. Socratic Interrogation Protocol
 
 1. **Do NOT write implementation code** during the interrogation phase.
 2. Ask **2 to 3 sharp, critical architectural questions** per round directly in the chat body, focusing on:
    - Edge cases, error handling, and failure modes.
-   - Database invariants, concurrency, and security rules (RLS, Auth).
+   - Database invariants, concurrency, and security rules (`RLS`, `Auth`).
    - Component state management and data flow.
    - User experience, empty states, and loading states.
-3. Present clear options (1, 2, 3) and challenge any weak assumptions.
+3. Present clear numbered options (`1`, `2`, `3`) and challenge any weak assumptions.
 4. Only when all architectural decisions are debated and confirmed by the user, summarize the final design and give the green light to proceed with implementation.

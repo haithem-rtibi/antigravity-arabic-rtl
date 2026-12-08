@@ -95,6 +95,16 @@ agy plugin install https://github.com/haithem-rtibi/antigravity-arabic-rtl
 2. انتقل إلى تبويب **Discover**
 3. اختر **Install from local directory** أو أدخل رابط الـ GitHub.
 
+### 4. التثبيت العالمي لبقية أدوات الذكاء الاصطناعي (`Cross-Agent Global Skills`):
+ملفات المهارات (`skills/arabic-rtl`, `skills/tarjem`, `skills/grill-me`) مبنية على المعيار المفتوح **`SKILL.md`** وتعمل مباشرة كمهارات عالمية في أشهر الـ `AI Agent Harnesses`:
+- **المسار العالمي المشترك (`Antigravity CLI v1.5.16+` / `Agent Skills`):** `~/.agents/skills/`
+- **`Codex CLI`:** `~/.codex/skills/`
+- **`Claude Code`:** `~/.claude/skills/`
+- **`Gemini CLI`:** `~/.gemini/skills/`
+- **`Cursor`:** `.cursor/skills/` (على مستوى المشروع)
+
+يمكنك نسخ مجلدات `skills/*` مباشرة إلى أي مسار من المسارات أعلاه لتعمل نفس المهارات تلقائياً في كل أداة.
+
 ---
 
 ## 📢 الشفافية وحالة المتجر (Marketplace Status & Transparency)
@@ -113,7 +123,7 @@ agy plugin install https://github.com/haithem-rtibi/antigravity-arabic-rtl
 
 ```text
 antigravity-arabic-rtl/
-├── plugin.json                # معرّف الإضافة وإعداداتها الرسمية (v1.3.0)
+├── plugin.json                # معرّف الإضافة المتوافق مع Antigravity Schema v1 (v1.4.0)
 ├── README.md                  # دليل الاستخدام والتنصيب الشامل
 ├── CHANGELOG.md               # سجل الإصدارات والتحديثات التاريخية
 ├── LICENSE                    # رخصة مفتوحة المصدر (MIT)

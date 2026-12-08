@@ -61,9 +61,9 @@
   - **SOCRATIC METHOD**: Do NOT write or propose implementation code immediately. Ask 2 to 3 sharp, critical architectural questions per turn (focusing on edge cases, data invariants, concurrency, security, and UX).
   - Wait for the user to answer and debate before finalizing the plan.
 
-## 7. Artifacts & Markdown Documents (`.md`)
+## 7. Artifacts, Remote Control & Markdown Documents (`.md`)
 - When creating or updating Markdown artifacts in the artifact directory (`brain/<conversation-id>/*.md`) or workspace documentation:
-  - Always wrap Arabic analysis sections, descriptions, and summaries in `<div dir="rtl" align="right">` blocks.
+  - Always wrap Arabic analysis sections, descriptions, and summaries in `<div dir="rtl" align="right">` blocks so they render cleanly across Antigravity App, IDE, Remote Control tabs, and GitHub without manual toggles.
   - Ensure headings, bullet lists, and tables inside Arabic sections maintain right-aligned flow.
   - Keep file paths, URLs, and code links strictly LTR-isolated (e.g., `[رابط الملف](file:///path/to/file)`).
 
@@ -71,10 +71,10 @@
 - **KaTeX Formulas**: In Arabic prose, place standalone KaTeX equations (`$$ ... $$` or `\[ ... \]`) on their own lines, or wrap inline math (`\( ... \)`) with `<span dir="ltr">` to prevent bidirectional rearrangement of mathematical symbols.
 - **Literal Currency**: In prose, always escape literal dollar signs as `\$` (e.g., `\$100`), or place them inside code backticks (`$HOME`). Never leave bare `$` unescaped in text, as it mistakenly triggers KaTeX math mode.
 
-## 9. Generative UI & Interactive Widgets
-- When producing interactive HTML/CSS widgets or UI artifacts (such as `generative_ui` components):
-  - Always declare `dir="rtl"` on the widget's root container.
-  - Set `text-align: right; direction: rtl;` in CSS.
+## 9. Generative UI, Full-Page HTML Artifacts & Interactive Widgets
+- When producing interactive HTML/CSS widgets, full-page HTML artifacts, or UI components (such as `generative_ui` components):
+  - Always declare `dir="rtl"` on the root container (`<html lang="ar" dir="rtl">` or root `<div>`).
+  - Set `text-align: right; direction: rtl;` in CSS and inherit the host Appearance typeface (`font-family: inherit;`) where appropriate.
   - Right-align all form controls, action buttons, input fields, and labels so that the interface feels native to Arabic speakers.
 
 ## 10. Multi-Agent Swarms & Teamwork (`swarm`, `/teamwork`)

@@ -1,46 +1,54 @@
 ---
 name: arabic-rtl
-description: (Arabic RTL) Formats, re-aligns, and handles Arabic text directionality (RTL/LTR), bidirectional text issues, and Tunisian Arabizi transliteration in conversations and documents.
+description: Formats Arabic and Arabizi responses with strict Right-to-Left (RTL) alignment, Bidirectional (BiDi) isolation for English code, quotes, parentheses, and KaTeX math, reversed terminal Arabic repair, and Tunisian Arabizi transliteration.
+license: MIT
 ---
 
-# Arabic RTL & Arabizi Helper Skill
+# Arabic RTL, BiDi & Arabizi Helper (`arabic-rtl`)
 
-Use this skill when the user asks to format Arabic text with proper Right-to-Left (RTL) alignment, fix reversed or disconnected Arabic characters from terminals, or transliterate between Arabic script and Arabizi.
+Use this skill whenever the user communicates in Arabic or Arabizi (Franco-Arab), asks to format Arabic text or documentation with proper Right-to-Left (RTL) alignment, needs to fix reversed or disconnected Arabic characters from a terminal, or wants to transliterate between Arabic script and Arabizi. Works across Antigravity, Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode, GitHub Copilot, and any Markdown-capable AI agent.
 
-## 1. RTL Markdown Formatting
+## 1. RTL Markdown & Chat Formatting
 
-When the user asks to format an Arabic article, explanation, or response with clean RTL:
+When producing Arabic responses, articles, reports, or Markdown artifacts:
 
-1. **Section Containers:**
-   Wrap the Arabic content in:
+1. **RTL Section Containers:**
+   Wrap Arabic prose, headings, and lists in:
    ```html
-   <div dir="rtl" style="text-align: right; direction: rtl;">
-   ... Arabic text here ...
+   <div dir="rtl" align="right" style="direction: rtl; text-align: right;">
+   ... النص العربي هنا ...
    </div>
    ```
 
-2. **Mixed Language Handling (BiDi):**
-   - Keep English words, brand names, and code tokens wrapped in backticks (`` `token` ``) or `<span dir="ltr">...</span>`.
-   - Ensure numbers and punctuation adhere to the surrounding Arabic flow so sentences don't break awkwardly.
+2. **Bidirectional (BiDi) Isolation:**
+   - Isolate English words, brand names, file paths, commands, and code tokens with backticks (`` `npm run dev` ``) or `<span dir="ltr">...</span>`.
+   - Keep quotes (`""`) and parentheses (`()`) wrapping English tokens inside the isolation container (e.g., `` `"error message"` ``, `` `(API)` ``) so neutral punctuation does not flip across RTL boundaries.
+   - Ensure periods, Arabic question marks (`؟`), and colons terminate sentences naturally on the left.
 
-3. **Code Blocks:**
-   All code snippets must remain strictly LTR (`dir="ltr"`).
+3. **Code Blocks & Terminal Output:**
+   - All fenced code blocks must remain strictly Left-to-Right (LTR).
+   - In plain-text CLI/terminal streams lacking Arabic BiDi shaping, prefer clean Tunisian Arabizi or English, and write formatted Arabic reports to UTF-8 `.md` files wrapped in `dir="rtl"`.
+
+4. **KaTeX Math, Currency & HTML Widgets:**
+   - Place display equations (`$$ ... $$`) on their own lines, or wrap inline math in `<span dir="ltr">...</span>`.
+   - Escape literal dollar signs in prose (`\$100`) or wrap shell variables in backticks (`$HOME`).
+   - Declare `dir="rtl"` and `text-align: right; direction: rtl;` on root containers of generated HTML widgets and full-page HTML artifacts.
 
 ## 2. Reversing Terminal Text / BiDi Repair
 
-If the user provides Arabic text that was printed backwards by a terminal (e.g. `ة ي ب ر ع ل ا`):
-- Clean the artificial spacing between characters.
+If the user provides Arabic text printed backwards or disconnected by a terminal (e.g., `ة ي ب ر ع ل ا`):
+- Strip artificial spaces between disconnected characters.
 - Reverse the character sequence back to its natural Right-to-Left order (`العربية`).
-- Present the reconstructed text clearly to the user.
+- Present the reconstructed text inside an RTL container.
 
-## 3. Arabizi Conversion
+## 3. Arabizi Comprehension & Conversion
 
-When requested to convert between Arabic and Tunisian Arabizi:
-- Use standard North African chat numerals:
-  - 2 = ء / أ
-  - 3 = ع
-  - 5 = خ
-  - 7 = ح
-  - 8 = غ
-  - 9 = ق
-- Preserve technical English terms in their original form.
+Understand North African / Arabic chat numerals immediately without asking for translation:
+- `2` = ء / أ
+- `3` = ع
+- `5` = خ
+- `7` = ح
+- `8` = غ
+- `9` = ق
+
+Preserve all technical English terms, library names, and code identifiers in their original form.
