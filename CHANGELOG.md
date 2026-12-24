@@ -4,6 +4,19 @@
 
 ---
 
+## [v1.5.0] - 2026-12-24
+### ☁️ التوافق الكامل مع Remote Agents وAntigravity Mobile وتحديثات ديسمبر 2026
+* **مواكبة أحدث إصدارات `Antigravity` بتاريخ `2026-12-24` (`App v2.43.1` / `CLI v1.6.3` / `Antigravity Mobile`):**
+  * **بيئة `Remote Agents` السحابية:** جعل مهارة `arabic-rtl` مكتفية ذاتياً بالكامل عند رفعها كمهارة شخصية تحت `Plugins > Skills`، وتوثيق طرق التفعيل في المستودعات السحابية (`.agents/skills/` و`AGENTS.md`).
+  * **`Antigravity Mobile` (`Android 14+` و`iOS 26+`):** ضمان محاذاة `RTL` نظيفة في الشات والـ `Artifacts` والـ `Quote` على الهاتف، ودعم `/tarjem` مع الاقتباس (`Quote`) في الويب والهاتف.
+  * **أمان الواجهات النصية الصرفة (`Plain-Text UI Safety`):** منع حقن وسوم `HTML` الخام داخل `update_steps` و`update_focus` و`ask_question` وملفات `.url.json` وبطاقات الموافقة على الهاتف وعناوين الـ `Git`/`PR`.
+  * **عزل روابط الملفات (`Clickable Links BiDi`):** تحسين عزل الروابط البرمجية (`file://`) والرموز داخل الجمل العربية.
+  * **`CLI Agent View` (`v1.6.0+`) و`Workspace Trust`:** توسيع قاعدة التيرمينال لتشمل `Agent View`، وتأكيد استمرار عمل الإضافة (قواعد ومهارات تصريحية دون سكربتات تنفيذية) في وضع `Restricted Mode`.
+* **منع تعارض المهارات (`Negative Triggers` & `compatibility`):**
+  * إضافة `Negative Triggers` وحقل `compatibility` في ملفات `SKILL.md` الثلاثة وفق أحدث معايير `Agent skills`، خاصة لمنع تداخل `/grill-me` العربي مع الأمر المدمج `/grill-me` عند الكتابة بالإنجليزية.
+
+---
+
 ## [v1.4.0] - 2026-12-08
 ### 🛡️ التوافق التام مع Antigravity Plugin Schema v1 ودعم جميع أدوات الـ AI Agents العالمية
 * **الامتثال الكامل لمواصفات `Antigravity` المحدثة (`App v2.39.0` / `IDE v2.10.0` / `CLI v1.5.x`):**
