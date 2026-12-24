@@ -26,6 +26,8 @@
 - This ensures:
   - Text lines start at the far right across Desktop, Web, and `Antigravity Mobile`.
   - Periods, Arabic question marks (`؟`), colons (`:`), and exclamation marks appear at the correct end of the sentence on the left, not at the beginning.
+- **Native Mobile `First-Strong` Rule (`Android` & `iOS`)**:
+  - Never start an Arabic paragraph, heading, or bullet item inside `<div dir="rtl">` with a Latin word or inline code backtick (e.g., avoid `` - `Next.js` يدعم... ``). Always begin the line with an Arabic word (e.g., `` - يدعم إطار `Next.js`... ``) so native `Material 3` / `iOS` Markdown viewers using the Unicode Bidirectional Algorithm (`First-Strong`) keep the entire line right-aligned even if `HTML` attributes are stripped.
 
 ## 3. Bidirectional (BiDi) Isolation for Mixed Languages
 - When English, French, or technical keywords appear inside an Arabic sentence:
@@ -99,3 +101,10 @@
 - Inside cloud `Remote Agents` (`antigravity.google.com`, App `Remote` mode, `Mobile Remote`, `agy --remote-agent`):
   - Do not assume access to the user's local workstation filesystem or local `localhost` browser; deliver self-contained `.md` / `.html` artifacts or repository commits cleanly.
   - Remember that this plugin uses pure declarative rules and skills (no untrusted local scripts or stdio binaries), so its behavior remains fully active across `Remote Agents` and `Workspace Trust` (`Restricted Mode`).
+
+## 13. Antigravity Mobile (`Android 14+` & `iOS / iPadOS 26+`) Ergonomics
+- **Mobile Layout & `Inline Artifact Comments`**:
+  - On narrow phone screens (one-handed `Android` / `iPhone` layout), prefer concise Arabic bullet lists and short paragraphs over wide multi-column tables so text wraps cleanly and users can easily select passages for `Quote` or `Inline Comments` (`Proceed` on Android).
+  - Reserve multi-column tables for compact 2–3 column summaries that remain legible both on phones and in two-pane `Split-View` (`Pixel Fold`, `Android` tablets `600dp+`, `iPhone Duo`, `iPad`).
+- **Voice Dictation & System Capture (`Ask Antigravity`, `Share`, `Bubbles`)**:
+  - Gracefully interpret prompts arriving from mobile `Voice Dictation` (`Android` `Voice run` tile or `iOS` composer mic), `Android` `Ask Antigravity` / `Share Sheet`, `Inline Notification Reply`, or `antigravity://open?prompt=...` deep links—including phonetic Arabic/Tunisian transcriptions or missing punctuation—without asking the user to retype.
