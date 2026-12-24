@@ -60,12 +60,15 @@
 
 ### 6. الترجمة الفورية والسياقية في المحرر والشات والهاتف (`/tarjem`):
 * ⚡ **في المحرر (`Inline Command`):** حدد أي نص أو تعليق واضغط <kbd>Ctrl</kbd>+<kbd>I</kbd> (أو <kbd>Cmd</kbd>+<kbd>I</kbd>) واكتب `/tarjem` للحصول على ترجمة مباشرة فوق النص.
-* 📱 **في الويب و`Remote Agents` و`Antigravity Mobile`:** استخدم ميزة `Quote` أو اكتب `/tarjem` متبوعاً بالنص أو الكود المراد ترجمته مباشرة في الشات.
+* 📱 **في الويب و`Remote Agents` و`Antigravity Mobile` (`Android` & `iOS`):** استخدم ميزة `Quote`، أو `Ask Antigravity` / `Share` على `Android`، أو اكتب `/tarjem` مع الإملاء الصوتي مباشرة في الشات.
 * 🛡️ **حماية المتغيرات والأكواد:** ترجمة ذكية للمعنى مع الحفاظ بنسبة 100% على أسماء الدوال والمتغيرات والمكتبات في هيئتها الأصلية.
 
-### 7. التوافق الشامل مع أحدث إصدارات Antigravity (`App v2.43.1` / `CLI v1.6.3` / `Mobile`):
+### 7. التوافق الشامل مع أحدث إصدارات Antigravity (`App v2.43.1` / `CLI v1.6.3` / `Mobile Android & iOS`):
 * ☁️ **الوكلاء السحابيون (`Remote Agents`):** الإضافة مبنية بالكامل على قواعد ومهارات نصية (`Declarative Rules & Skills`) بدون سكربتات تنفيذية أو سيرفرات `stdio` محلية، مما يجعلها متوافقة 100% مع البيئات السحابية المعزولة ووضع `Workspace Trust` (`Restricted Mode`).
-* 📱 **تطبيق الهاتف (`Antigravity Mobile`):** دعم كامل لقراءة الـ `Markdown` و`HTML Artifacts` و`Quote` وتدفق `/grill-me` و`/tarjem` على `Android 14+` و`iOS 26+`.
+* 📱 **تحسينات أصلية لتطبيق الهاتف (`Antigravity Mobile` — `Android 14+` و`iOS/iPadOS 26+`):**
+  * **حماية اتجاه الفقرات (`Unicode First-Strong`):** بدء كل سطر ونقطة عربية بكلمة عربية لتفادي انقلاب الاتجاه في عارضات `Material 3` و`iOS` الأصلية.
+  * **راحة القراءة والتحديد باللمس:** تنسيق الـ `Artifacts` بفقرات قصيرة وجداول مدمجة متوافقة مع شاشات الهواتف ذات اليد الواحدة ووضع `Split-View` على `iPad` و`iPhone Duo` و`Pixel Fold` لتسهيل `Quote` و`Inline Comments`.
+  * **التكامل مع مدخلات الهاتف:** استيعاب تلقائي لنصوص الإملاء الصوتي (`Voice Dictation` / `Voice run` tile)، ميزة `Ask Antigravity` و`Share` على `Android`، والردود السريعة من الإشعارات (`Inline Reply`).
 * 📑 **عارض ملفات الـ Artifacts والمحادثات المتفرعة (`Conversation Forking`):** دعم كامل للتقارير الهندسية والواجهات التفاعلية (`Generative UI` و`<agent-embed>`) وفرق العملاء المتوازية (`Multi-Agent Swarms`).
 * 📐 **عزل معادلات KaTeX والعملات:** منع تداخل محرك BiDi مع الرموز الرياضية وعزل علامات الدولار (`\$`).
 
@@ -73,7 +76,7 @@
 
 ## ⚡ طريقة التنصيب (Installation)
 
-بإمكانك تنصيب الإضافة واستخدامها محلياً أو داخل بيئات `Remote Agents` السحابية:
+بإمكانك تنصيب الإضافة واستخدامها محلياً أو داخل بيئات `Remote Agents` السحابية وتطبيق الهاتف:
 
 ### 1. عبر الـ Agent مباشرة محلياً (Prompt & Go - الطريقة الأسهل):
 انسخ هذا الأمر والصقه مباشرة في شات **Antigravity**:
@@ -86,13 +89,14 @@ Install and activate the Arabic RTL & BiDi plugin from: https://github.com/haith
 agy plugin install https://github.com/haithem-rtibi/antigravity-arabic-rtl
 ```
 
-### 3. التفعيل في `Remote Agents` و `Antigravity Mobile` (`v2.43.0+`):
-بما أن `Remote Agents` على الويب والهاتف تعمل داخل حاويات سحابية معزولة، يمكنك تفعيل الإضافة سحابياً بإحدى طريقتين:
-* **الطريقة الأولى (مزامنة شخصية عبر كل المشاريع السحابية):**
+### 3. التفعيل في `Remote Agents` و `Antigravity Mobile` (`Android` و`iOS`):
+ملاحظة: شاشة `Plugins` في تطبيق الهاتف تدير إضافات `Marketplace` فقط، لذلك لتفعيل مهارات الإضافة على الهاتف استخدم إحدى الطريقتين الرسميتين:
+* **الطريقة الأولى (مزامنة شخصية عبر كل جلسات الهاتف والسحابة):**
   1. افتح **`Plugins > Skills`** في `Antigravity App` أو على `antigravity.google.com`.
-  2. اضغط **`+` (`Add Skill`)** وارفع مجلدات المهارات (`skills/arabic-rtl`، `skills/grill-me`، `skills/tarjem`) — كل مهارة مكتفية ذاتياً وأصغر من حد `2 MiB` بكثير.
-* **الطريقة الثانية (تفعيل تلقائي على مستوى مستودع GitHub معين):**
-  انسخ مجلد `skills/*` إلى `.agents/skills/` داخل مستودعك، وانسخ محتوى `rules/AGENTS.md` إلى `AGENTS.md` في جذر المستودع (أو إلى `.agents/rules/arabic-rtl.md` مع `trigger: always_on`)، وسيتم تحميلها تلقائياً في كل جلسة `Remote Agents` أو `Mobile` لهذا المشروع.
+  2. اضغط **`+` (`Add Skill`)** وارفع مجلدات المهارات (`skills/arabic-rtl`، `skills/grill-me`، `skills/tarjem`) — كل مهارة مكتفية ذاتياً وأصغر من حد `2 MiB` بكثير، وستظهر تلقائياً في قائمة `/` على `Android` و`iOS`.
+* **الطريقة الثانية (تفعيل تلقائي على مستوى مستودع GitHub معين أو عبر `Remote Control`):**
+  * انسخ مجلد `skills/*` إلى `.agents/skills/` داخل مستودعك، وانسخ محتوى `rules/AGENTS.md` إلى `AGENTS.md` في جذر المستودع (أو إلى `.agents/rules/arabic-rtl.md` مع `trigger: always_on`)، وسيتم تحميلها تلقائياً في كل جلسة `Remote Agents` أو `Mobile` لهذا المشروع.
+  * وعند ربط الهاتف بحاسوبك عبر `Remote Control`، تعمل الإضافة المثبتة محلياً مباشرة من الهاتف.
 
 ### 4. عبر واجهة الـ CLI التفاعلية (`/plugin`):
 1. اكتب الأمر: `/plugin`
@@ -120,7 +124,7 @@ agy plugin validate --strict ./antigravity-arabic-rtl
 
 > ℹ️ **حالة المراجعة الرسمية:**  
 > تم تقديم الإضافة رسمياً إلى فريق مراجعة **Google Antigravity Marketplace** عبر استمارة اعتماد الإضافات الرسمية، وهي حالياً **قيد المراجعة والفهرسة (`Under Review`)** من قِبل مهندسي Google لإدراجها في المتجر العام بضغطة زر واحدة.  
-> خلال فترة المراجعة، الإضافة **جاهزة، مستقرة 100%، ومتاحة للتنصيب المباشر** لجميع المطورين محلياً وعبر `Remote Agents`.
+> خلال فترة المراجعة، الإضافة **جاهزة، مستقرة 100%، ومتاحة للتنصيب المباشر** لجميع المطورين محلياً وعبر `Remote Agents` و`Antigravity Mobile`.
 
 </div>
 
@@ -130,7 +134,7 @@ agy plugin validate --strict ./antigravity-arabic-rtl
 
 ```text
 antigravity-arabic-rtl/
-├── plugin.json                # معرّف الإضافة المتوافق مع Antigravity Schema v1 (v1.5.0)
+├── plugin.json                # معرّف الإضافة المتوافق مع Antigravity Schema v1 (v1.5.1)
 ├── README.md                  # دليل الاستخدام والتنصيب المحلي والسحابي الشامل
 ├── CHANGELOG.md               # سجل الإصدارات والتحديثات التاريخية
 ├── LICENSE                    # رخصة مفتوحة المصدر (MIT)

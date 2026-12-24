@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "arabic-rtl",
   "displayName": "Arabic RTL & Arabizi Assistant",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Native Arabic RTL, BiDi isolation, and Arabizi support across Desktop, Web, Mobile, Remote Agents, and CLI, with /tarjem and /grill-me.",
   "license": "MIT",
   "author": {
@@ -19,6 +19,8 @@
     "tunisian",
     "remote-agents",
     "mobile",
+    "android",
+    "ios",
     "grill-me",
     "tarjem",
     "translation",

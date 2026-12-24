@@ -4,6 +4,19 @@
 
 ---
 
+## [v1.5.1] - 2026-12-24
+### 📱 تحسينات متخصصة لـ Antigravity Mobile (`Android 14+` و`iOS/iPadOS 26+`)
+* **حماية اتجاه الفقرات في العارضات الأصلية (`Unicode First-Strong`):**
+  * منع بدء أي فقرة أو عنوان أو نقطة عربية بكلمة لاتينية أو كود مضمن داخل `<div dir="rtl">` لضمان بقاء المحاذاة يمينية `100%` في عارضات `Material 3` (`Android`) و`iOS 26` الأصلية.
+* **تجربة القراءة باللمس وشاشات الهاتف الضيقة:**
+  * تفضيل الفقرات القصيرة والقوائم المرتبة والجداول المدمجة (`2–3` أعمدة) لتسهيل القراءة بيد واحدة وتحديد النصوص لميزتي `Quote` و`Inline Artifact Comments` (`Proceed` على `Android`) وكذلك في وضع `Split-View` (`iPad`, `iPhone Duo`, `Pixel Fold`).
+* **دعم كامل لتدفقات الهاتف (`Mobile Capture & Voice`):**
+  * معالجة سلسة لنصوص الإملاء الصوتي (`Voice Dictation` / `Voice run` tile)، وميزة `Ask Antigravity` و`Share Sheet` على `Android`، والردود المباشرة من الإشعارات (`Inline Reply`)، وروابط `antigravity://open?prompt=...` في `/tarjem` و`/arabic-rtl`.
+* **توضيح مسار التفعيل الرسمي للهاتف في `README.md`:**
+  * شرح التفعيل عبر `Plugins > Skills` (لـ `Remote Agents`) أو `.agents/skills/` و`Remote Control` لأن شاشة `Plugins` في تطبيق الهاتف مخصصة لإضافات `Marketplace` فقط.
+
+---
+
 ## [v1.5.0] - 2026-12-24
 ### ☁️ التوافق الكامل مع Remote Agents وAntigravity Mobile وتحديثات ديسمبر 2026
 * **مواكبة أحدث إصدارات `Antigravity` بتاريخ `2026-12-24` (`App v2.43.1` / `CLI v1.6.3` / `Antigravity Mobile`):**

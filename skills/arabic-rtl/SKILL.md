@@ -22,7 +22,8 @@ When producing Arabic responses, articles, reports, or Markdown artifacts across
    </div>
    ```
 
-2. **Bidirectional (BiDi) Isolation:**
+2. **Bidirectional (BiDi) Isolation & `First-Strong` Mobile Safety:**
+   - **Never** begin an Arabic paragraph, heading, or bullet item with a Latin word or backtick token (avoid `` - `Next.js` يدعم... ``); always start the line with an Arabic word (`` - يدعم إطار `Next.js`... ``) so native `Android` (`Material 3`) and `iOS` Markdown viewers using Unicode `First-Strong` keep right-alignment intact.
    - Isolate English words, brand names, file paths, commands, and code tokens with backticks (`` `npm run dev` ``) or `<span dir="ltr">...</span>`.
    - Keep quotes (`""`) and parentheses (`()`) wrapping English tokens inside the isolation container (e.g., `` `"error message"` ``, `` `(API)` ``) so neutral punctuation does not flip across RTL boundaries.
    - Keep clickable file or symbol links (`[README.md](file:///path/to/README.md)`, `` [`Symbol`](file:///path/to/file#L1-L10) ``) cleanly isolated so paths and line ranges do not scramble surrounding Arabic words.
@@ -31,11 +32,15 @@ When producing Arabic responses, articles, reports, or Markdown artifacts across
 3. **Plain-Text UI & Native Surfaces Safety (NO RAW HTML):**
    - **Never** output raw HTML tags (`<div dir="rtl">`, `<span dir="ltr">`, `<bdi>`) inside plain-text or JSON UI surfaces such as `update_steps`, `update_focus`, `ask_question` labels/options, `.url.json` fields, Git commit messages, PR titles, or `Antigravity Mobile` approval/notification cards. Use clean UTF-8 text there.
 
-4. **Code Blocks, CLI & `Agent View` (`v1.6.0+`):**
+4. **Mobile Readability, Voice Dictation & Android/iOS Actions:**
+   - For narrow phone screens (`Android` / `iPhone`), prefer concise scannable bullet lists and short paragraphs over wide multi-column tables so users can comfortably read and select passages for `Quote` and `Inline Artifact Comments`.
+   - Handle mobile `Voice Dictation` (`Android` `Voice run` tile / `iOS` mic), `Android` `Ask Antigravity`, `Share Sheet`, and `Inline Notification Reply` inputs gracefully (tolerating phonetic Tunisian/Arabic speech-to-text spelling without asking the user to retype).
+
+5. **Code Blocks, CLI & `Agent View` (`v1.6.0+`):**
    - All fenced code blocks must remain strictly Left-to-Right (LTR).
    - In plain-text CLI/terminal streams and `Agent View` lacking Arabic BiDi shaping, prefer clean Tunisian Arabizi or English, and write formatted Arabic reports to UTF-8 (no BOM) `.md` files wrapped in `dir="rtl"`.
 
-5. **KaTeX Math, Currency & Self-Contained HTML Widgets:**
+6. **KaTeX Math, Currency & Self-Contained HTML Widgets:**
    - Place display equations (`$$ ... $$`) on their own lines, or wrap inline math in `<span dir="ltr">...</span>`.
    - Escape literal dollar signs in prose (`\$100`) or wrap shell variables in backticks (`$HOME`).
    - Declare `lang="ar" dir="rtl"` and `text-align: right; direction: rtl;` on root containers of self-contained HTML artifacts and `<agent-embed>` widgets so they render properly in `Remote Agents` and `Antigravity Mobile` `Preview` mode without external local dependencies.
