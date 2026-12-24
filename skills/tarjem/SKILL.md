@@ -1,12 +1,14 @@
 ---
 name: tarjem
-description: Contextual inline and chat translator (/tarjem) for code comments, docs, words, and sentences into Modern Standard Arabic or Tunisian Arabizi with strict RTL formatting and preserved code identifiers.
+description: >-
+  Contextual inline and chat translator (/tarjem) for code comments, docs, quoted text, words, and sentences into Modern Standard Arabic or Tunisian Arabizi with strict RTL formatting and preserved code identifiers. Don't use when translating solely between non-Arabic language pairs where neither Arabic nor Tunisian Arabizi is requested.
 license: MIT
+compatibility: Works across Antigravity App, Mobile (Quote + /tarjem), Web (Remote Agents), CLI, IDE (Ctrl+I / Cmd+I), and open SKILL.md agents.
 ---
 
 # Contextual Arabic & Arabizi Translator (`/tarjem`)
 
-Use this skill whenever the user invokes `/tarjem`, `/translate`, asks to translate a phrase, sentence, comment, or code snippet into Arabic or Tunisian Arabizi, or triggers an inline command (<kbd>Ctrl</kbd>+<kbd>I</kbd> / <kbd>Cmd</kbd>+<kbd>I</kbd>) on selected text in an editor.
+Use this skill whenever the user invokes `/tarjem`, `/translate`, asks to translate a phrase, sentence, comment, or code snippet into Arabic or Tunisian Arabizi, quotes a passage on `Antigravity Mobile` / `Remote Agents` with `/tarjem`, or triggers an inline command (<kbd>Ctrl</kbd>+<kbd>I</kbd> / <kbd>Cmd</kbd>+<kbd>I</kbd>) on selected text in an editor.
 
 ## 1. Inline Command (`Ctrl+I` / `Cmd+I`) Mode
 
@@ -19,9 +21,9 @@ When invoked inline on selected text in an editor file:
   1. **اللغة العربية الفصحى (Modern Standard Arabic)**: واضحة، دقيقة ومحايدة تقنياً.
   2. **الدارجة التونسية (Tunisian Arabizi / Arabic)**: بأسلوب عفوي ودقيق باستخدام أرقام المعرب (`3`, `7`, `9`, `5`, `2`, `8`).
 
-## 2. Chat Canvas Formatting
+## 2. Chat, `Antigravity Mobile` (`Quote`) & `Remote Agents` Mode
 
-When invoked inside a conversation chat:
+When invoked inside a conversation chat (including `Remote Agents` on web/desktop or `Antigravity Mobile` using `Quote` + `/tarjem`):
 - Always wrap Arabic output in a strict RTL container:
   ```html
   <div dir="rtl" align="right" style="direction: rtl; text-align: right;">
@@ -30,3 +32,4 @@ When invoked inside a conversation chat:
   ```
 - **Strict BiDi Isolation**:
   Always isolate English words, code keywords, quotes, parameters, and paths with backticks (e.g., `` `const` ``, `` `endpoint` ``, `` `token` ``, `` `"GET /api"` ``).
+- In `CLI` / `Agent View` terminal streams lacking BiDi shaping, prefer clean Tunisian Arabizi or output full Arabic translations to a UTF-8 `.md` file wrapped in `dir="rtl"`.

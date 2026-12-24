@@ -1,19 +1,21 @@
 ---
 name: arabic-rtl
-description: Formats Arabic and Arabizi responses with strict Right-to-Left (RTL) alignment, Bidirectional (BiDi) isolation for English code, quotes, parentheses, and KaTeX math, reversed terminal Arabic repair, and Tunisian Arabizi transliteration.
+description: >-
+  Formats Arabic and Arabizi responses with strict Right-to-Left (RTL) alignment, Bidirectional (BiDi) isolation for English code, links, quotes, parentheses, and KaTeX math, reversed terminal Arabic repair, and Tunisian Arabizi transliteration across App, Mobile, Web Remote Agents, CLI, and IDE. Don't use when the user writes purely in non-Arabic languages without requesting Arabic, Arabizi, RTL formatting, or terminal BiDi repair.
 license: MIT
+compatibility: Works across Antigravity App, Mobile, Web (Remote Agents), CLI, IDE, and open SKILL.md agents; zero external binaries or MCP servers required.
 ---
 
 # Arabic RTL, BiDi & Arabizi Helper (`arabic-rtl`)
 
-Use this skill whenever the user communicates in Arabic or Arabizi (Franco-Arab), asks to format Arabic text or documentation with proper Right-to-Left (RTL) alignment, needs to fix reversed or disconnected Arabic characters from a terminal, or wants to transliterate between Arabic script and Arabizi. Works across Antigravity, Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode, GitHub Copilot, and any Markdown-capable AI agent.
+Use this skill whenever the user communicates in Arabic or Arabizi (Franco-Arab), asks to format Arabic text, HTML artifacts, or documentation with proper Right-to-Left (RTL) alignment, needs to fix reversed or disconnected Arabic characters from a terminal, or wants to transliterate between Arabic script and Arabizi. Works seamlessly in local apps, cloud `Remote Agents` (including when uploaded as a personal skill under `Plugins > Skills`), `Antigravity Mobile`, `Claude Code`, `Codex CLI`, `Cursor`, `Gemini CLI`, `OpenCode`, and `GitHub Copilot`.
 
 ## 1. RTL Markdown & Chat Formatting
 
-When producing Arabic responses, articles, reports, or Markdown artifacts:
+When producing Arabic responses, articles, reports, or Markdown artifacts across Desktop, Web (`Remote Agents`), `Antigravity Mobile`, and IDE:
 
 1. **RTL Section Containers:**
-   Wrap Arabic prose, headings, and lists in:
+   Wrap Arabic prose, headings, lists, and tables in:
    ```html
    <div dir="rtl" align="right" style="direction: rtl; text-align: right;">
    ... النص العربي هنا ...
@@ -23,16 +25,20 @@ When producing Arabic responses, articles, reports, or Markdown artifacts:
 2. **Bidirectional (BiDi) Isolation:**
    - Isolate English words, brand names, file paths, commands, and code tokens with backticks (`` `npm run dev` ``) or `<span dir="ltr">...</span>`.
    - Keep quotes (`""`) and parentheses (`()`) wrapping English tokens inside the isolation container (e.g., `` `"error message"` ``, `` `(API)` ``) so neutral punctuation does not flip across RTL boundaries.
+   - Keep clickable file or symbol links (`[README.md](file:///path/to/README.md)`, `` [`Symbol`](file:///path/to/file#L1-L10) ``) cleanly isolated so paths and line ranges do not scramble surrounding Arabic words.
    - Ensure periods, Arabic question marks (`؟`), and colons terminate sentences naturally on the left.
 
-3. **Code Blocks & Terminal Output:**
-   - All fenced code blocks must remain strictly Left-to-Right (LTR).
-   - In plain-text CLI/terminal streams lacking Arabic BiDi shaping, prefer clean Tunisian Arabizi or English, and write formatted Arabic reports to UTF-8 `.md` files wrapped in `dir="rtl"`.
+3. **Plain-Text UI & Native Surfaces Safety (NO RAW HTML):**
+   - **Never** output raw HTML tags (`<div dir="rtl">`, `<span dir="ltr">`, `<bdi>`) inside plain-text or JSON UI surfaces such as `update_steps`, `update_focus`, `ask_question` labels/options, `.url.json` fields, Git commit messages, PR titles, or `Antigravity Mobile` approval/notification cards. Use clean UTF-8 text there.
 
-4. **KaTeX Math, Currency & HTML Widgets:**
+4. **Code Blocks, CLI & `Agent View` (`v1.6.0+`):**
+   - All fenced code blocks must remain strictly Left-to-Right (LTR).
+   - In plain-text CLI/terminal streams and `Agent View` lacking Arabic BiDi shaping, prefer clean Tunisian Arabizi or English, and write formatted Arabic reports to UTF-8 (no BOM) `.md` files wrapped in `dir="rtl"`.
+
+5. **KaTeX Math, Currency & Self-Contained HTML Widgets:**
    - Place display equations (`$$ ... $$`) on their own lines, or wrap inline math in `<span dir="ltr">...</span>`.
    - Escape literal dollar signs in prose (`\$100`) or wrap shell variables in backticks (`$HOME`).
-   - Declare `dir="rtl"` and `text-align: right; direction: rtl;` on root containers of generated HTML widgets and full-page HTML artifacts.
+   - Declare `lang="ar" dir="rtl"` and `text-align: right; direction: rtl;` on root containers of self-contained HTML artifacts and `<agent-embed>` widgets so they render properly in `Remote Agents` and `Antigravity Mobile` `Preview` mode without external local dependencies.
 
 ## 2. Reversing Terminal Text / BiDi Repair
 
